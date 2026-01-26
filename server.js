@@ -1,0 +1,54 @@
+import express from "express";
+import mongoose from "mongoose";
+import project from "./models/app.js";
+
+const app=express();
+const PORT=3000;
+
+app.set("view engine","ejs");
+app.use(express.urlencoded({extended:true}));
+app.use(express.static("public"));
+
+async function startServer(){
+   await mongoose.connect("mongodb://localhost:27017");
+   console.log("Connected to MongoDB");
+} 
+
+app.get("/",async(req,res)=>{
+    const projects= await project.find();
+    res.render("index",{projects});
+});
+
+app.post("/add-project", async (req, res) => {
+  await project.create({ name: req.body.projectName });
+  res.redirect("/");
+});
+
+app.post("/delete-project/:id", async(req,res)=>{
+    await project.findByIdAndDelete(req.params.id);
+    res.redirect("/");
+});
+
+app.post("/add-task/:id", async(req,res)=>{
+    const findingproject= await project.findById(req.params.id);
+    findingproject.tasks.push({title: req.body.taskName});
+    await findingproject.save();
+    res.redirect('/');
+});
+
+app.post("/update-task/:pid/:tid"), async(req,res)=>{
+    const findingproject= await project.findById(req.params.pid);
+    const task= findingproject.tasks.id(req.params.tid);
+    task.status = req.body.status;
+    await findingproject.save();
+    res.redirect('/');
+
+}
+
+
+app.listen(PORT,()=>{
+    console.log("Running at http://localhost:${PORT}")
+})
+
+
+startServer();

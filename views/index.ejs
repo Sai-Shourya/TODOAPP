@@ -1,0 +1,56 @@
+<html>
+    <head>
+        <title> Status Tracker</title>
+        <link rel="stylesheets" href="/public/styles.css">
+    </head>
+
+    <body>
+        <div class="p1">My Projects</div>
+
+        <form action ="/add-project" method="POST">
+            <input placeholder="New project..." name="projectName" required>
+            <button class="b1">Add</button>
+
+        </form>
+
+        <% projects.forEach(project =>{%>
+        <div class='project'>
+            <div class="p2">
+                <%=project.name%>
+            </div>
+
+            <form action="/delete-project/<%=project._id%>" method="POST">
+                <button class="b2">Delete</button>
+            </form>
+
+            <form action="/add-task/<%=project._id%>" method="POST">
+                <input name="taskName" placeholder="New task....." required>
+                <button class="b3">Add</button>
+            </form>
+
+            <%project.tasks.forEach(task=>{%>
+                <div class="p3">
+                    <div class='p4'>
+                        <%=task.title%>
+                    </div>
+
+                    <form action="/update-task/<%=project._id%>/<%=task._id%>" method="POST">
+                        <select name="status" onchange="this.form.submit()">
+                            <option <%=task.status==="To Do"? "selected" :""%>> To Do </option>
+                            <option <%=task.status==="In Progress"? "selected" :""%>> In Progress </option>
+                            <option <%=task.status==="Done"? "selected" :""%>>Done </option>
+                        </select>
+                    </form>
+
+                    <form action="/delete-task/<%=projecy._id%>/<%=task._id%>" method="POST">
+                        <button class="b4">Delete</button>
+                    </form>
+                </div>    
+               
+
+
+            <%})%>
+        </div>
+    <%})%>
+    </body>
+</html>
