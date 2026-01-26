@@ -1,7 +1,7 @@
 <html>
     <head>
         <title> Status Tracker</title>
-        <link rel="stylesheets" href="/public/styles.css">
+        <link rel="stylesheet" href="/public/styles.css">
     </head>
 
     <body>
@@ -36,13 +36,13 @@
 
                     <form action="/update-task/<%=project._id%>/<%=task._id%>" method="POST">
                         <select name="status" onchange="this.form.submit()">
-                            <option <%=task.status==="To Do"? "selected" :""%>> To Do </option>
-                            <option <%=task.status==="In Progress"? "selected" :""%>> In Progress </option>
-                            <option <%=task.status==="Done"? "selected" :""%>>Done </option>
+                            <option <%=task.status==="To Do"? "selected" :""%>>To Do</option>
+                            <option <%=task.status==="In Progress"? "selected" :""%>>In Progress</option>
+                            <option <%=task.status==="Done"? "selected" :""%>>Done</option>
                         </select>
                     </form>
 
-                    <form action="/delete-task/<%=projecy._id%>/<%=task._id%>" method="POST">
+                    <form action="/delete-task/<%=project._id%>/<%=task._id%>" method="POST">
                         <button class="b4">Delete</button>
                     </form>
                 </div>    

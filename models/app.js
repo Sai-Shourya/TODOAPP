@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
 
 const taskSchema= new mongoose.Schema({
-    title:String,
+    title:{type:String,
+    required:true},
     status:{
         type:String,
         enum:["To Do","In Progress","Done"],
@@ -11,10 +12,11 @@ const taskSchema= new mongoose.Schema({
 });
 
 const appSchema= new mongoose.Schema({
-    name:String,
+    name:{type:String,
+        required:true},
     tasks: [taskSchema],
 });
 
-module.exports=mongoose.model("Project",appSchema);
+export default mongoose.model("Project",appSchema);
 
 

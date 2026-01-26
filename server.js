@@ -10,7 +10,7 @@ app.use(express.urlencoded({extended:true}));
 app.use(express.static("public"));
 
 async function startServer(){
-   await mongoose.connect("mongodb://localhost:27017");
+   await mongoose.connect("mongodb://127.0.0.1:27017/statusTracker");
    console.log("Connected to MongoDB");
 } 
 
@@ -36,18 +36,18 @@ app.post("/add-task/:id", async(req,res)=>{
     res.redirect('/');
 });
 
-app.post("/update-task/:pid/:tid"), async(req,res)=>{
+app.post("/update-task/:pid/:tid", async(req,res)=>{
     const findingproject= await project.findById(req.params.pid);
     const task= findingproject.tasks.id(req.params.tid);
     task.status = req.body.status;
     await findingproject.save();
     res.redirect('/');
 
-}
+});
 
 
 app.listen(PORT,()=>{
-    console.log("Running at http://localhost:${PORT}")
+    console.log(`Running at http://localhost:${PORT}`)
 })
 
 
