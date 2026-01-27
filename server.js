@@ -6,12 +6,16 @@ const app=express();
 const PORT=3000;
 
 app.set("view engine","ejs");
+app.use(express.json())
 app.use(express.urlencoded({extended:true}));
 app.use(express.static("public"));
 
 async function startServer(){
    await mongoose.connect("mongodb://127.0.0.1:27017/statusTracker");
    console.log("Connected to MongoDB");
+   app.listen(PORT,()=>{
+    console.log(`Running at http://localhost:${PORT}`)
+})
 } 
 
 app.get("/",async(req,res)=>{
@@ -20,7 +24,10 @@ app.get("/",async(req,res)=>{
 });
 
 app.post("/add-project", async (req, res) => {
-  await project.create({ name: req.body.projectName });
+    console.log(req.body)
+    const {name} = req.body;
+    console.log(name)
+  await project.create({ name: name });
   res.redirect("/");
 });
 
@@ -46,9 +53,6 @@ app.post("/update-task/:pid/:tid", async(req,res)=>{
 });
 
 
-app.listen(PORT,()=>{
-    console.log(`Running at http://localhost:${PORT}`)
-})
-
 
 startServer();
+
