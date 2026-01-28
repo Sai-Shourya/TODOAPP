@@ -52,6 +52,14 @@ app.post("/update-task/:pid/:tid", async(req,res)=>{
 
 });
 
+app.post("/delete-task/:pid/:tid",async(req,res)=>{
+   const {pid,tid} =req.params;
+   const findingproject= await project.findById(pid);
+   findingproject.tasks.id(tid).deleteOne();
+   await findingproject.save();
+   res.redirect("/");
+});
+
 
 
 startServer();
